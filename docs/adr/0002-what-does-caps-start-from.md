@@ -15,9 +15,9 @@ workflow: an ADR becomes a decision record (DR), and a DR can derive
 from a DR. Those changes cannot be made in myelin itself: it is in use
 in other projects, and the change would break them.
 
-caps has myelin 0.6.2 installed, vendored under `.tessl/plugins/`, which
-`tessl install` overwrites. caps also needs a record that its reworked
-skills started life as myelin 0.6.2.
+caps has myelin 0.6.2 installed, vendored under `.tessl/plugins/`. caps
+also needs a record that its reworked skills started life as myelin
+0.6.2.
 
 ## Decision
 
@@ -41,9 +41,9 @@ caps:
 - myelin is uninstalled from caps before the import, "to give a free
   hand to the import".
 - The copy is taken from the myelin repository at its `v0.6.2` tag.
-- The copy is a local plugin in caps. That it sits outside
-  `.tessl/plugins/`, which `tessl install` overwrites, is the
-  assistant's proposal; accepting this record confirms it.
+- By the assistant's proposal, which accepting this record confirms,
+  the copy is a local plugin in caps, outside `.tessl/plugins/`, which
+  `tessl install` overwrites.
 - The skills are imported unchanged. The maintainer said `adr` is
   renamed, not when. By note 0001, renaming it to `dr`, cutting the
   references to plans and any split of skills wait for the rework, which
@@ -55,7 +55,8 @@ caps:
 
 **The rework follows the import.** The imported `adr` skill and
 `git-workflow` are reworked carefully, together, particularly so that a
-DR can derive from a DR. What the rework decides is not decided here.
+DR can derive from a DR. The rework follows from the discovery on the
+decision graph and is not work under this record.
 
 **This record and ADR 0001 are written as ADRs under the installed
 myelin 0.6.2, before the uninstall.** This record derives from ADR 0001.
@@ -73,8 +74,8 @@ converted to the DR form.
   Rejected: without a rule for which calls are an agent's to make, a
   team sketch can only produce a better right-hand side of myelin.
 - **A separate problem-statement artefact type** for the origin (myelin
-  #237). Rejected for an initial decision record: note 0001 considered a
-  separate "record of intent" and dropped it.
+  #237). Rejected in favour of an initial decision record: note 0001
+  considered a separate "record of intent" and dropped it.
 - **Uninstall first and write the records as plain documents.**
   Rejected: they would have no review and no trailers.
 - **Do the uninstall and the import in one change.** Rejected: the
@@ -88,18 +89,18 @@ converted to the DR form.
 - caps can rework the skills, and other projects' myelin is untouched.
   The copy no longer follows myelin; the base version and the `Origin:`
   trailer allow a later comparison.
-- Nothing in caps picks up an accepted record until teams are defined.
+- No skill in caps picks up an accepted record until teams are defined.
   The five imported skills refer to plans, including in the
   `git-workflow` script, where a plan is an artefact type. Those
   references stay, pointing at a skill that is absent, until the rework.
 - The SessionStart hook runs myelin's setup check from the vendored
-  path, so it must follow the copy.
+  path, so it goes with the uninstall and returns with the import.
 - To revisit: whether and how `git-workflow` is split, and what replaces
   plans, `skill-forge` and `test-first-workflow`.
 
 ## References
 
-- `docs/adr/0001-what-is-caps-for.md`: relied on, as the Decision says.
+- `docs/adr/0001-what-is-caps-for.md`: relied on; this record derives from it.
 - `docs/discovery/0001-capability-pattern.md`: the route, the decision
   record model and the questions left to the rework.
 - myelin 0.6.2 (`communitiesuk/myelin`), and its issue #237 on where a
