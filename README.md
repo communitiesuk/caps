@@ -21,12 +21,15 @@ The project site explains the idea and tracks progress:
 
 ## How this repository records its work
 
-caps is worked on with [myelin](https://github.com/communitiesuk/myelin), a set
+caps was set up with [myelin](https://github.com/communitiesuk/myelin), a set
 of agent skills installed through [tessl](https://tessl.io) (see `tessl.json`).
-Thinking moves from discovery notes to decisions to plans. Each change goes on
-its own branch and lands through a pull request as a merge commit. Each pull
-request adds an entry to the site's Latest updates page. A required site check
-fails any pull request that leaves it out.
+myelin has now been uninstalled here, so that caps can take its own copy of five
+of myelin's skills and rework them. Until that copy is in place, no skill
+governs how work is recorded.
+
+Each change still goes on its own branch and lands through a pull request as a
+merge commit. Each pull request adds an entry to the site's Latest updates page.
+A required site check fails any pull request that leaves it out.
 
 ## Licence
 
