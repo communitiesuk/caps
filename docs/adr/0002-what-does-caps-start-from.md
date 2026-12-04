@@ -5,12 +5,12 @@ date: 2026-12-04
 
 # What does caps start from?
 
-> **Directive for the implementer**: when implementing this ADR, invoke the `plans` skill to produce the corresponding plan artifact. Do not begin implementation without a plan.
+> **Directive for the implementer**: do the uninstall and the import this record decides directly, at the maintainer's request. Later work under this record is done by teams, once caps has them.
 
 ## Context
 
-caps exists to try a decision-record model and teams of agents (ADR
-0001, discovery note 0001). The model needs changes to myelin's
+caps exists to try a decision-record model and teams of agents
+(discovery note 0001). The model needs changes to myelin's
 workflow: an ADR becomes a decision record (DR), and a DR can derive
 from a DR. Those changes cannot be made in myelin itself: it is in use
 in other projects, and the change would break them.
@@ -38,19 +38,20 @@ caps:
 
 **The shape of the import:**
 
-- myelin is uninstalled from caps before the import, as a separate
-  change, so the import is neither governed by the installed copy nor
-  competing with it for the same triggers.
-- The copy replaces myelin in caps: the `mhclg-aaai/myelin` dependency
-  is dropped. proj-site is kept; its workflows do not need myelin.
-- The copy is a local plugin in caps, outside `.tessl/plugins/`.
-- The skills are imported unchanged. Renaming `adr` to `dr`, cutting the
+- myelin is uninstalled from caps before the import, "to give a free
+  hand to the import".
+- The copy is taken from the myelin repository at its `v0.6.2` tag.
+- The copy is a local plugin in caps. That it sits outside
+  `.tessl/plugins/`, which `tessl install` overwrites, is the
+  assistant's proposal; accepting this record confirms it.
+- The skills are imported unchanged. The maintainer said `adr` is
+  renamed, not when. By note 0001, renaming it to `dr`, cutting the
   references to plans and any split of skills wait for the rework, which
   will rewrite the same text.
 - The origin is recorded twice. The plugin states its base version,
   0.6.2, in its own metadata, so it can be diffed against myelin later.
   The import commit carries an `Origin:` trailer of the form
-  `communitiesuk/myelin@<rev>:<path>`, pinned to the 0.6.2 revision.
+  `communitiesuk/myelin@<rev>:<path>`, pinned to that tag's revision.
 
 **The rework follows the import.** The imported `adr` skill and
 `git-workflow` are reworked carefully, together, particularly so that a
@@ -66,8 +67,8 @@ converted to the DR form.
 - **Change the myelin workflow itself.** Rejected: myelin is in use in
   other projects, which the change would break.
 - **Import all of myelin**, so the skills would not point at each other
-  across two plugins. Rejected for the five: planning, skill authoring
-  and test-first work belong to teams.
+  across two plugins. Rejected: the maintainer chose the five, because
+  planning, skill authoring and test-first work belong to teams.
 - **Sketch the documentation team first**, as note 0001 first proposed.
   Rejected: without a rule for which calls are an agent's to make, a
   team sketch can only produce a better right-hand side of myelin.
@@ -76,6 +77,8 @@ converted to the DR form.
   separate "record of intent" and dropped it.
 - **Uninstall first and write the records as plain documents.**
   Rejected: they would have no review and no trailers.
+- **Do the uninstall and the import in one change.** Rejected: the
+  maintainer listed them as two steps.
 - **Treat the import as a mechanical step under the discovery note**,
   with no record until the DR form exists. Superseded by the two
   records.
@@ -86,20 +89,18 @@ converted to the DR form.
   The copy no longer follows myelin; the base version and the `Origin:`
   trailer allow a later comparison.
 - Nothing in caps picks up an accepted record until teams are defined.
-  The five imported skills refer to plans in about 40 places, including
-  the `git-workflow` script, where a plan is an artefact type. Those
+  The five imported skills refer to plans, including in the
+  `git-workflow` script, where a plan is an artefact type. Those
   references stay, pointing at a skill that is absent, until the rework.
-- The SessionStart hook in `.claude/settings.json` runs myelin's setup
-  check from the vendored path, so it must follow the copy.
+- The SessionStart hook runs myelin's setup check from the vendored
+  path, so it must follow the copy.
 - To revisit: whether and how `git-workflow` is split, and what replaces
   plans, `skill-forge` and `test-first-workflow`.
 
 ## References
 
-- `docs/adr/0001-what-is-caps-for.md`: this record derives from it. It
-  says why caps exists; this one relies on that to say what caps is
-  built from.
+- `docs/adr/0001-what-is-caps-for.md`: relied on, as the Decision says.
 - `docs/discovery/0001-capability-pattern.md`: the route, the decision
   record model and the questions left to the rework.
-- myelin 0.6.2 (`communitiesuk/myelin`), and its issues #237 and #185 on
-  where a problem statement is recorded.
+- myelin 0.6.2 (`communitiesuk/myelin`), and its issue #237 on where a
+  problem statement is recorded.
