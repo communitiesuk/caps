@@ -1,0 +1,20 @@
+{
+  "name": "communitiesuk/caps",
+  "version": "0.1.0",
+  "description": "caps's own copy of five myelin skills (adr, facilitated-discovery, git-workflow, history, setup), imported unchanged from myelin 0.6.2 (communitiesuk/myelin at tag v0.6.2, revision 4936780e684ce69be91bec74c60775ff7bc420a7), to be reworked in caps",
+  "private": true,
+  "skills": "./skills/",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": ["${TESSL_PLUGIN_DIR}/skills/setup/scripts/check.sh", "--hook"]
+          }
+        ]
+      }
+    ]
+  }
+}
