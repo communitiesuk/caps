@@ -5,8 +5,8 @@ software project in good shape with less of a person's attention. Each team is
 led by a "Head of" one kind of work, such as documentation, bug fixing or
 security, and a delivery manager decides what needs a person.
 
-**Status:** early stage. This is a space to think and test. Nothing has been
-decided yet.
+**Status:** early stage. This is a space to think and test. The first decision
+records say what caps is for and what it starts from.
 
 The project site explains the idea and tracks progress:
 **<https://communitiesuk.github.io/caps/>**
@@ -16,6 +16,8 @@ The project site explains the idea and tracks progress:
 - `docs/discovery/` holds discovery notes: the thinking so far, with its open
   questions. Start with
   [0001: a single capability pattern](docs/discovery/0001-capability-pattern.md).
+- `docs/adr/` holds the decisions. Start with
+  [0001: what is caps for?](docs/adr/0001-what-is-caps-for.md).
 - `site/` holds the source of the project site, built with
   [proj-site](https://tessl.io/registry/mhclg-aaai/proj-site).
 
