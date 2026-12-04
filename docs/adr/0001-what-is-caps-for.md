@@ -5,7 +5,7 @@ date: 2026-12-04
 
 # What is caps for?
 
-> **Directive for the implementer**: when implementing this ADR, invoke the `plans` skill to produce the corresponding plan artifact. Do not begin implementation without a plan.
+> **Directive for the implementer**: work under this record is done by teams once caps has them. Until then, do it directly, at the maintainer's request.
 
 ## Context
 
@@ -30,9 +30,7 @@ Two pieces of evidence, both in discovery note 0001:
   sentence of intent, but the human still approved every step, because
   nothing said which calls were an agent's to make.
 
-caps had no record of why it exists. This is that record. It is written
-as an ADR under myelin 0.6.2, the only decision record available at the
-time.
+caps had no record of why it exists. This is that record.
 
 ## Decision
 
@@ -46,8 +44,7 @@ The shape of that purpose:
 - **One capability pattern, set up as many instances.** An instance is a
   lead with a team, and provides one capability: documentation, bug
   fixing, dependency updates, refactoring, vulnerability patching,
-  implementing decisions. Planning, testing and skill authoring belong to
-  teams, and teams' work runs in parallel wherever it can.
+  implementing decisions. Teams' work runs in parallel wherever it can.
 - **Work need not start from a decision.** Most maintenance work has no
   decision upstream. Teams find it.
 - **The boundary between the human and the agents is not fixed.** In
@@ -79,7 +76,8 @@ a separate project.
   the ADR: plan, implement, review, land, done by parallel teams).
   Rejected as too narrow. It keeps the human owning every decision, and
   it admits only work that starts from an ADR. Today the two framings
-  come to the same thing; the difference between them is the point.
+  come to the same thing, because myelin makes the human own every ADR;
+  the difference between them is the point.
 - **A separate problem-statement artefact for the why** (the question
   myelin #237 leaves open). Rejected: discovery note 0001 considered a
   separate record of intent above the decisions and dropped it, because
@@ -92,16 +90,13 @@ a separate project.
 
 ## Consequences
 
-- Every later record in caps is checked against this one. "What does
-  caps start from?" is the first to derive from it. Under myelin 0.6.2
-  that link can only be prose.
+- Every later record in caps derives from this one. "What does caps
+  start from?" is the first. Under myelin 0.6.2 that link can only be
+  prose.
 - This record and the next are the first to be converted to the decision
-  record form, once the skills are reworked. Its root status (human
-  authored, not adoptable) is stated in prose until that form can record
-  it.
-- A team sketch comes after the decision-record model. Without a rule
-  for which calls are an agent's to make, a team can only be a better
-  right-hand side of myelin.
+  record form, once the skills are reworked.
+- A rule for which calls are an agent's to make is needed before a team
+  can be tried.
 - Moving the boundary changes what myelin's left-hand side is, so caps
   is a larger change to myelin's core than a better right-hand side
   would be. That bears on whether caps is absorbed or stays separate.
@@ -111,8 +106,8 @@ a separate project.
 
 ## References
 
-- `docs/discovery/0001-capability-pattern.md`: the problem, the pattern,
-  the test and the framing this record states.
+- `docs/discovery/0001-capability-pattern.md`: the problem, pattern,
+  test and framing this record relies on.
 - myelin #237 (a stage 0 for the problem statement) and #185 (principles
   and long-form thinking): this record is a concrete answer to test for
   where top-level, human-owned records come from.
