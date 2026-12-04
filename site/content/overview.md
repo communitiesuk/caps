@@ -45,6 +45,7 @@ intent stays fixed.
 caps is at an early stage. It is a space to think and to try things out, and it
 may later become part of myelin, the workflow tool it builds on, or a separate
 project used alongside it. The thinking so far, and the questions still open, are
-recorded as discovery notes in the repository. No decisions have been made yet.
+recorded as discovery notes in the repository. The first decision recorded is
+what caps is for: everything below the decisions a person keeps for themselves.
 
 caps is open source under the MIT licence.
