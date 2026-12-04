@@ -231,13 +231,115 @@ myelin's left-hand side is, so it is a larger change to myelin's core,
 which bears on the open question of whether caps is absorbed or stays
 separate.
 
+### [2026-12-04] The route: bring myelin's structures into caps, rework them, then try a team
+
+**The order changed.** This note's first next step was to sketch the
+documentation team. The decision-record model now comes first. Without a
+rule for which calls are an agent's to make, a team sketch can only
+produce a better right-hand side of myelin: in the evidence entry above,
+the human still approved every step. The change is not made in myelin,
+which is in use in other projects and would break. caps takes a copy of
+the relevant myelin structures, brings them in line with this note, and
+then tries the team idea on them.
+
+**What is imported.** Five skills from myelin 0.6.2: `adr` (to be renamed
+`dr`), `history`, `git-workflow`, `setup` and `facilitated-discovery`.
+Left out, to belong to teams in caps:
+
+- `plans`, because myelin planning is linear and caps execution should
+  run in parallel;
+- `skill-forge` and `test-first-workflow`, which are monolithic in the
+  same way.
+
+myelin is uninstalled from caps first, so the import is neither governed
+by the installed copy nor competing with it for the same triggers. The
+import is then unchanged, as a local plugin that records its base
+version, with the import commit carrying an `Origin:` trailer pinned to
+the myelin 0.6.2 revision. Renaming, cutting the references to plans and
+any split of skills wait for the rework, since the discovery below will
+rewrite the same text.
+
+**Two records come before the import.** caps needs a statement of why it
+exists, and of the fact that its skills started life as myelin 0.6.2.
+myelin #237 asks whether a problem statement is its own artefact or the
+opening of a discovery note. The answer to test here follows from step 3
+of "Decision records" above: no new type, but a root decision record,
+authored by the human, from which everything else derives. There are two
+questions, so two records:
+
+1. What is caps for?
+2. What does caps start from?
+
+The second derives from the first, which makes it a real case of a DR
+deriving from a DR. Both are written as ADRs under myelin 0.6.2 before
+the uninstall, and become the first records converted to the DR form.
+Under 0.6.2 the link between them can only be prose.
+
+**Who lands a DR, from the maintainer.** This is one of the reasons for
+moving from ADR to DR.
+
+- If the human made any of the decisions that go into a DR, the human
+  lands it and is identifiable as owning those decisions.
+- If the human made none (an agent inferred the DR, with one or more of
+  the human's DRs upstream), the agent lands it and is identifiable as
+  its author.
+- The human can adopt an agent-authored DR, and can also allow a DR to be
+  adopted by agents. So besides the author there may need to be an
+  "adoptable" tag, to tell what must stick from what can change.
+
+The agent's reading of this, not yet agreed: author and adoptable are two
+properties. Author is a fact about how the DR came to exist and never
+changes. Adoptable is the current state and changes when the human adopts
+or releases a DR, so it is the one a landing test would read. Agents in
+caps commit and merge under the maintainer's git and GitHub identity, so
+"who merged" cannot identify the author: authorship has to be recorded
+explicitly.
+
+**`git-workflow` is central, and may need splitting.** Most of the effort
+in myelin went into `git-workflow`, and the maintainer expects much of it
+to be central to caps. The rework should go carefully through it and the
+DR skill together, particularly a DR deriving from a DR. The maintainer
+asked whether it has become bloated and should split into separate skills
+(branching, worktrees, pull requests), noting that `history` is largely
+git in practice. The agent proposed a different cut, not yet agreed:
+
+- **Workspace and landing**: `begin`, `land`, worktrees, pull requests,
+  the merge and cleanup (Rules 5 to 8, 10, 11, 13 and 14). Nearly all of
+  it is in the script, behind one trigger.
+- **Decision graph**: the trailers, derivation, the verdicts on a
+  revision's downstreams, the gate at land, ownership, and the three
+  `history` queries (Rules 9 and 15, plus all of `history`). `history` is
+  the read side of the trailers `git-workflow` writes, and `land` already
+  calls its script.
+
+**What the discovery on the decision graph has to cover.** Much of the
+machinery for a DR deriving from a DR exists: `Derives-From` is keyed on
+paths, `history downstream` follows it transitively, and a revision must
+give a verdict on every downstream. What needs working out:
+
+- **Who lands**, as above, and where author and adoptable are recorded.
+- **Derivation.** The ADR skill keeps "produced from" (`Derives-From`) and
+  "relies on" (a prose References section) as different relations. The
+  agent's view is that a DR deriving from a DR moves the second into the
+  graph, so both need redefining. The maintainer did not follow this
+  reasoning; it is to be gone through.
+- **Revision.** `land` defers an untouched downstream "until a plan
+  derives from it", which needs a new condition once plans are gone. More
+  generally, the revision process needs rethinking for several teams
+  working asynchronously.
+- **What an artefact is.** `git-workflow` defines it by a table of
+  governing skills, three of which caps drops. To be gone through.
+- **IDs.** Branch names take the artefact's number, which races under
+  parallel agents (#84). Numbering has been a perennial problem and needs
+  a rethink.
+
 ## Open questions
 
-- **Decision records.** How ownership is recorded (frontmatter, a trailer,
-  or who merged the DR) and how it changes hands. How DR-to-DR derivation
-  fits myelin's revision process and verdicts. What happens to existing
-  ADRs, and how a discovery note relates to a top-level DR. Whether
-  plans stay a separate type.
+- **Decision records.** How author and adoptable are recorded (frontmatter
+  or a trailer; who merged the DR cannot serve, see the 2026-12-04 entry
+  on the route) and how a DR changes hands. How DR-to-DR derivation fits
+  the revision process and verdicts. How a discovery note relates to a
+  top-level DR. What replaces plans as the unit a team works from.
 - **Trust.** How the system decides how much an agent may infer, whether
   that differs by capability or by part of the graph, and how inferences
   are checked against the test (what the human had to read, what had to
@@ -257,12 +359,25 @@ separate.
 
 ## Next steps
 
-- Pick one capability to prototype in caps, probably documentation, given
-  the proj-site pain, and sketch its instance: roles, what starts a round,
-  what it brings the human.
-- Rework ADR 0007 on paper as a small DR graph (the human-owned intent
-  above, an agent-owned placement DR below) to test the DR idea against a
-  real case.
+In order, as agreed on 2026-12-04:
+
+1. Write the two records, "What is caps for?" and "What does caps start
+   from?", as ADRs under myelin 0.6.2.
+2. Uninstall myelin from caps.
+3. Import the five skills, unchanged, as a local plugin recording its base
+   version, 0.6.2.
+4. Run discovery on the decision graph, as a second note deriving from
+   this one, covering the list in the entry above. Rework ADR 0007 on
+   paper as a small DR graph (the human-owned intent above, an
+   agent-owned placement DR below) as its test case, alongside the two
+   records from step 1.
+5. Rework the skills from that note: the `dr` skill, the decision graph,
+   and workspace and landing.
+6. Sketch the documentation team's instance (roles, what starts a round,
+   what it brings the human) and run it.
+
+Not yet placed in that order:
+
 - Take the DR idea, with #94 and #120, through discovery in myelin when
   it is ready, since it changes myelin's core artefacts.
 - Review the host harness's features for continuous and parallel work
