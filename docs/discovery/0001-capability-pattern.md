@@ -192,6 +192,45 @@ first test for the documentation instance: given that sentence and this
 note, could a team produce the same changes, catch the weeknote slip, and
 bring the human nothing but the intent question?
 
+### [2026-12-04] What caps is, relative to myelin: everything below the decisions the human owns
+
+The maintainer asked whether caps is a more capable version of myelin's
+right-hand side: everything after the ADR (plan, implement, review, land).
+Partly, and the agreed framing goes further.
+
+**Where it matches.** myelin's right-hand side runs one artefact at a
+time, in a line, started by the human. Teams of finders, planners, doers
+and reviewers, in parallel, are a more capable version of it.
+"Implementing decisions" was on the original list of capabilities, and
+the strands about wider review loops, splitting out testing and running
+in parallel are all improvements to that side.
+
+**Where it goes further:**
+
+- **Work that doesn't start from a decision.** The right-hand side starts
+  only from an ADR. Most maintenance work (stale docs, bugs, outdated
+  dependencies, vulnerabilities) has no decision upstream: finders
+  discover it. That is a new way into the process, already an open
+  problem on myelin's roadmap #198 ("entering the process at a later
+  stage: maintenance, bug fixes with no ADR").
+- **The boundary moves.** In myelin the ADR marks where the human's work
+  ends and the agents' begins. Decision records with an owner each (above)
+  remove that fixed line. Agents would write and revise their own DRs
+  below the human's, working on what is now the left-hand side, and the
+  Delivery Manager controls where the boundary sits.
+
+**The framing, agreed with the maintainer:** caps is everything below the
+decisions the human owns, not everything right of the ADR. Today the two
+come to the same thing, because myelin makes the human own every ADR. The
+difference is the point: the human wants to own fewer, higher-level
+decisions, and the agents' side grows upwards to meet them.
+
+**Consequence for where caps lives.** A better right-hand side would
+naturally become part of myelin. Moving the boundary also changes what
+myelin's left-hand side is, so it is a larger change to myelin's core,
+which bears on the open question of whether caps is absorbed or stays
+separate.
+
 ## Open questions
 
 - **Decision records.** How ownership is recorded (frontmatter, a trailer,
