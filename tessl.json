@@ -4,6 +4,9 @@
   "dependencies": {
     "mhclg-aaai/proj-site": {
       "version": "0.5.0"
+    },
+    "communitiesuk/caps": {
+      "source": "file:./plugin"
     }
   },
   "agents": [
