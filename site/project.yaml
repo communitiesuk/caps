@@ -1,0 +1,6 @@
+name: caps
+repository: communitiesuk/caps
+content_type: knowledge        # knowledge | code | both
+languages: []
+upcoming:
+  source: github-issues
