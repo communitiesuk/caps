@@ -160,6 +160,38 @@ The resulting picture, to test:
 - #94 (decision decomposition) and #120 (dependencies between ADRs recorded
   only as prose): both ask for DRs that derive from DRs.
 
+### [2026-12-04] Evidence: a documentation team's work, done by hand
+
+Right after this note landed, the same session did a run of
+documentation work: it rewrote the site overview, brought the week's
+weeknote up to date (twice), added a README, and gave the GitHub repo a
+description and a link to the site (caps PRs #4 to #6). The maintainer
+observed that this is exactly what the documentation team would do
+autonomously. Mapped onto the pattern:
+
+- **Finders.** The agent spotted the weeknote calling the overview "in
+  flight" after it had merged. The maintainer spotted the missing README,
+  repo description and `dev` branch. A finder comparing the repository
+  against a checklist of what a project should have could have caught all
+  of these. myelin's setup check did not flag the missing `dev` branch,
+  because the trunk falls back to `origin/HEAD`.
+- **Doers.** Writing the overview, README, description and weeknote.
+- **Reviewers.** The only check was proj-site's site check, which
+  confirms each PR adds an entry but not that what the entry says is true
+  or complete. The agent's own slip (listing a merged change as in flight)
+  passed it. A reviewer judging content against the repository's actual
+  state would have caught it.
+- **What needed the human.** One sentence of intent ("caps is for
+  capabilities"). The overview, README, description and weeknote all
+  followed from it and from this note. The human also approved each step,
+  which is the kind of call a documentation lead could make instead.
+
+This supports the central question above: a single sentence from the human
+was enough for the rest of the work to follow. It also gives a concrete
+first test for the documentation instance: given that sentence and this
+note, could a team produce the same changes, catch the weeknote slip, and
+bring the human nothing but the intent question?
+
 ## Open questions
 
 - **Decision records.** How ownership is recorded (frontmatter, a trailer,
