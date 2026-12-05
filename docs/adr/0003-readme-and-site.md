@@ -16,9 +16,7 @@ which content belongs in which.
 The two have drifted. After pull requests #10 to #14 the README said
 caps works from its own copy of five myelin skills, while the overview
 still said caps "may later become part of myelin, the workflow tool it
-builds on". The README's status also reported progress ("The first
-decision records say what caps is for and what it starts from"), and
-its description repeated the overview.
+builds on".
 
 myelin settled the same question for itself in its ADR 0007. The
 maintainer asked for those principles to be brought into caps, and
@@ -41,40 +39,36 @@ and of its adaptation, which accepting this record confirms.
 2. **The README is minimal.** It holds a short description, a link to
    the site, a one-line status, and the notes for people working in the
    repository: where things are and how the repository records its
-   work. myelin's README also holds the operating contract
-   (requirements and opinions). caps has none yet.
-3. **Nothing is hand-written twice.** Anything that must appear in both
-   places is generated from one source. Only the principle carries
-   over: myelin's generated content (the requirements and the
-   install-scope warning) has no counterpart in caps yet. The short
-   description is the one overlap rule 2 allows.
+   work. Repository mechanics, such as which tool the repository's
+   workflow is built on, are among those notes and stay off the site:
+   what caps starts from is a decision about the project (ADR 0002);
+   the tooling the repository runs on is not. myelin's README also
+   holds the operating contract (requirements and opinions); caps has
+   nothing to install or use yet, so its README has none.
+3. **Nothing is hand-written twice.** The short description, the
+   one-line status and the licence statement may appear in both places.
+   Anything else that must appear in both is generated from one source.
+   Only the principle carries over: myelin's generated content (the
+   requirements and the install-scope warning) has no counterpart in
+   caps yet.
 4. **Everything else goes to the site.** That includes progress, and
    any roadmap, which the site carries as Coming next.
 
-Repository mechanics, such as which tool the repository's workflow is
-built on, are notes for people working in the repository, so they
-belong in the README and not on the site.
-
-Not decided here: whether these principles move into proj-site itself,
-which the maintainer expects and has asked for a proj-site issue on;
-how generated content is produced in caps; and how weeknotes are
-written.
+Not decided here: whether these principles move into proj-site itself
+(the maintainer thinks they could be included, and has asked for a
+proj-site issue); how generated content is produced in caps; and how
+weeknotes are written.
 
 ## Alternatives considered
 
 - **Make the edits in one pull request that cites myelin's ADR 0007,
   with no caps record.** Rejected: the maintainer chose the record.
-- **One small pull request correcting the overview sentence and
-  bringing the week 49 weeknote up to date.** Not chosen. The weeknote
-  waits for the next one, due on a Thursday, and the overview sentence
-  became this question.
 
 ## Consequences
 
-- The documentation team, once caps has one, works to this rule. Until
-  then this record settles each question of where content goes.
-- The README and overview as they stand break the rule in three places.
-  The README's status reports progress, where it should be one line.
+- This record settles each question of where content goes.
+- By the assistant's reading, the README and overview as they stand
+  break the rule in three places. The README's status reports progress, where it should be one line.
   Its description carries the "Head of" sentence, which repeats the
   overview. The overview describes myelin as "the workflow tool it
   builds on", which is repository mechanics; it should say that caps
@@ -95,4 +89,3 @@ written.
   overview should say caps starts from.
 - myelin ADR 0007 (README requirements and opinions): the origin of the
   principles.
-- proj-site 0.5.0: builds the site.
