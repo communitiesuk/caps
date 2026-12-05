@@ -1,12 +1,9 @@
 # caps
 
 caps (short for *capabilities*) explores how teams of AI agents could keep a
-software project in good shape with less of a person's attention. Each team is
-led by a "Head of" one kind of work, such as documentation, bug fixing or
-security, and a delivery manager decides what needs a person.
+software project in good shape with less of a person's attention.
 
-**Status:** early stage. This is a space to think and test. The first decision
-records say what caps is for and what it starts from.
+**Status:** early stage, expect change.
 
 The project site explains the idea and tracks progress:
 **<https://communitiesuk.github.io/caps/>**

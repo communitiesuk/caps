@@ -42,10 +42,12 @@ intent stays fixed.
 
 ## Where the project is
 
-caps is at an early stage. It is a space to think and to try things out, and it
-may later become part of myelin, the workflow tool it builds on, or a separate
-project used alongside it. The thinking so far, and the questions still open, are
-recorded as discovery notes in the repository. The first decision recorded is
-what caps is for: everything below the decisions a person keeps for themselves.
+caps is at an early stage. It is a space to think and to try things out. It
+starts from a copy of the skills in myelin, a workflow tool for agents, and is
+reworking them. It may later become part of myelin, or a separate project used
+alongside it. The thinking so far, and the questions still open, are recorded as
+discovery notes in the repository. The first decisions recorded are what caps is
+for (everything below the decisions a person keeps for themselves), what it
+starts from, and what goes on this site rather than in the README.
 
 caps is open source under the MIT licence.
